@@ -8,6 +8,7 @@ interface Props {
     buttonHref?: string;
     variant?: "default" | "gradient";
     class?: string;
+    triggerModal?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
     buttonHref = "#contact",
     variant = "default",
     class: className = "",
+    triggerModal = false,
 } = Astro.props;
 
 const bgClass =
@@ -41,14 +43,22 @@ const bgClass =
             )
         }
 
-        <Button
-            variant="secondary"
-            href={buttonHref}
-            size="lg"
-            magnetic={false}
-        >
-            {buttonText}
-        </Button>
+        {
+            triggerModal ? (
+                <button class="free-scan-btn inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-primary-600 bg-white rounded-xl hover:bg-primary-50 transition-all duration-300 transform hover:scale-105 hover:shadow-lg focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-600">
+                    {buttonText}
+                </button>
+            ) : (
+                <Button
+                    variant="secondary"
+                    href={buttonHref}
+                    size="lg"
+                    magnetic={false}
+                >
+                    {buttonText}
+                </Button>
+            )
+        }
     </div>
 </section>
 

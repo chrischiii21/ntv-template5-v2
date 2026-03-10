@@ -10,8 +10,7 @@ import InteractiveMap from "../components/InteractiveMap.astro";
 import CTASection from "../components/CTASection.astro";
 import Footer from "../components/Footer.astro";
 import Button from "../components/Button.astro";
----
-
+import ConsultationModal from "../components/ConsultationModal.astro";
 ---
 
 <MainLayout>
@@ -20,20 +19,38 @@ import Button from "../components/Button.astro";
 	<ServicesGrid />
 	<VenueNetwork />
 	<FeaturedDigitalMarketing />
+
+	<!-- Partner CTA Section -->
+	<CTASection
+		title="PARTNER WITH DENVER'S LOCAL ADVERTISING & DIGITAL MARKETING PROS"
+		description="Whether you're looking for screen ads, a new website, or a complete digital marketing strategy in Denver, we're here to help. Contact us today for a free consultation and let's discuss how we can grow your business."
+		buttonText="SCHEDULE FREE CONSULTATION"
+		variant="gradient"
+		triggerModal={true}
+	/>
+
 	<FAQ />
 	<InteractiveMap />
 	<CTASection
-		title="Ready to Transform Your Digital Presence?"
-		description="Partner with us to create exceptional digital experiences that drive growth and elevate your brand in the competitive marketplace."
-		buttonText="Start Your Journey"
+		title="Ready to Grow Your Business?"
+		description="Get in touch with our team today and let's discuss how we can help you reach more customers."
+		buttonText="Get Started"
 		variant="gradient"
 	/>
 	<Footer />
 
 	<!-- Floating Action Button -->
-	<Button variant="floating" href="#contact" magnetic={false}>
-		Get<br />Quote
+	<Button
+		variant="floating"
+		href="#contact"
+		magnetic={false}
+		id="free-scan-btn"
+	>
+		Free<br />Scan
 	</Button>
+
+	<!-- Consultation Modal -->
+	<ConsultationModal />
 </MainLayout>
 
 <script>
@@ -44,45 +61,10 @@ import Button from "../components/Button.astro";
 	gsap.registerPlugin(ScrollTrigger);
 
 	// SCROLL MODE CONFIGURATION
-	// Set to 'native' for standard browser scrolling, 'smooth' for Lenis
-	const SCROLL_MODE = "native"; // Change to 'smooth' to enable Lenis
-
-	let lenis: any = null;
-
-	if (SCROLL_MODE === "smooth") {
-		// @ts-ignore - Lenis is loaded via CDN
-		lenis = new Lenis({
-			duration: 0.4,
-			easing: (t: number) => t, // Linear for most responsive feel
-			direction: "vertical",
-			gestureDirection: "vertical",
-			smooth: true,
-			mouseMultiplier: 0.3,
-			smoothTouch: false,
-			touchMultiplier: 1.0,
-			infinite: false,
-			syncTouch: true,
-			normalizeWheel: true,
-			wheelMultiplier: 0.6,
-		});
-
-		// Optimized RAF loop for Lenis
-		function raf(time: number) {
-			lenis.raf(time);
-			requestAnimationFrame(raf);
-		}
-		requestAnimationFrame(raf);
-
-		// GSAP ScrollTrigger integration
-		lenis.on("scroll", ScrollTrigger.update);
-		gsap.ticker.add((time: number) => {
-			lenis.raf(time * 1000);
-		});
-	} else {
-		// Native scrolling mode - much more responsive
-		document.documentElement.style.scrollBehavior = "auto";
-		console.log("Using native browser scrolling for optimal performance");
-	}
+	// Using native scrolling for optimal performance
+	// Native scrolling mode - much more responsive
+	document.documentElement.style.scrollBehavior = "auto";
+	console.log("Using native browser scrolling for optimal performance");
 
 	// Disable lag smoothing for better performance
 	gsap.ticker.lagSmoothing(0);

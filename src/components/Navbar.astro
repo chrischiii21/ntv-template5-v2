@@ -33,16 +33,124 @@ import Button from "./Button.astro";
                     class="text-charcoal-600 hover:text-primary-500 gsap-animated font-medium tracking-tight text-sm lg:text-base"
                     >About Us</a
                 >
-                <a
-                    href="#"
-                    class="text-charcoal-600 hover:text-primary-500 gsap-animated font-medium tracking-tight text-sm lg:text-base"
-                    >Indoor Billboards</a
-                >
-                <a
-                    href="#"
-                    class="text-charcoal-600 hover:text-primary-500 gsap-animated font-medium tracking-tight text-sm lg:text-base"
-                    >Solutions</a
-                >
+
+                <!-- Indoor Billboards Dropdown -->
+                <div class="relative group">
+                    <button
+                        class="flex items-center text-charcoal-600 hover:text-primary-500 gsap-animated font-medium tracking-tight text-sm lg:text-base"
+                        id="indoor-billboards-btn"
+                    >
+                        Indoor Billboards
+                        <svg
+                            class="w-4 h-4 ml-1 transition-transform group-hover:rotate-180"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute top-full left-0 mt-2 w-64 bg-surface/95 backdrop-blur-md border border-charcoal-200/20 rounded-xl shadow-xl shadow-charcoal-900/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
+                        id="indoor-billboards-dropdown"
+                    >
+                        <div class="py-4">
+                            <a
+                                href="#restaurant-displays"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Become Venue Partner
+                            </a>
+                            <a
+                                href="#retail-signage"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Locations
+                            </a>
+                            <a
+                                href="#office-displays"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Screen Advertising
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solutions Dropdown -->
+                <div class="relative group">
+                    <button
+                        class="flex items-center text-charcoal-600 hover:text-primary-500 gsap-animated font-medium tracking-tight text-sm lg:text-base"
+                        id="solutions-btn"
+                    >
+                        Solutions
+                        <svg
+                            class="w-4 h-4 ml-1 transition-transform group-hover:rotate-180"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div
+                        class="absolute top-full left-0 mt-2 w-64 bg-surface/95 backdrop-blur-md border border-charcoal-200/20 rounded-xl shadow-xl shadow-charcoal-900/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
+                        id="solutions-dropdown"
+                    >
+                        <div class="py-4">
+                            <a
+                                href="#digital-marketing"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Digital Marketing
+                            </a>
+                            <a
+                                href="#seo-services"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                SEO Services
+                            </a>
+                            <a
+                                href="#web-development"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Web Development
+                            </a>
+                            <a
+                                href="#social-media-management"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Social Media Management
+                            </a>
+                            <a
+                                href="#ppc-advertising"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                PPC Advertising
+                            </a>
+                            <a
+                                href="#content-creation"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Content Creation
+                            </a>
+                            <a
+                                href="#brand-strategy"
+                                class="block px-6 py-3 text-charcoal-600 hover:text-primary-500 hover:bg-charcoal-50 transition-colors text-sm font-medium"
+                            >
+                                Brand Strategy
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- CTA Button -->
@@ -90,6 +198,128 @@ import Button from "./Button.astro";
                 class="block text-charcoal-600 hover:text-primary-500 py-2 font-medium tracking-tight gsap-animated"
                 >Services</a
             >
+
+            <!-- Mobile Indoor Billboards -->
+            <div class="space-y-2">
+                <button
+                    class="flex items-center justify-between w-full text-charcoal-600 hover:text-primary-500 py-2 font-medium tracking-tight gsap-animated"
+                    id="mobile-indoor-billboards-btn"
+                >
+                    Indoor Billboards
+                    <svg
+                        class="w-4 h-4 transition-transform"
+                        id="mobile-indoor-billboards-icon"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div
+                    class="hidden pl-4 space-y-2"
+                    id="mobile-indoor-billboards-submenu"
+                >
+                    <a
+                        href="#restaurant-displays"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Restaurant Displays</a
+                    >
+                    <a
+                        href="#retail-signage"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Retail Signage</a
+                    >
+                    <a
+                        href="#office-displays"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Office Displays</a
+                    >
+                    <a
+                        href="#gym-fitness"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Gym & Fitness Centers</a
+                    >
+                    <a
+                        href="#healthcare"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Healthcare Facilities</a
+                    >
+                    <a
+                        href="#entertainment"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Entertainment Venues</a
+                    >
+                </div>
+            </div>
+
+            <!-- Mobile Solutions -->
+            <div class="space-y-2">
+                <button
+                    class="flex items-center justify-between w-full text-charcoal-600 hover:text-primary-500 py-2 font-medium tracking-tight gsap-animated"
+                    id="mobile-solutions-btn"
+                >
+                    Solutions
+                    <svg
+                        class="w-4 h-4 transition-transform"
+                        id="mobile-solutions-icon"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div
+                    class="hidden pl-4 space-y-2"
+                    id="mobile-solutions-submenu"
+                >
+                    <a
+                        href="#digital-marketing"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Digital Marketing</a
+                    >
+                    <a
+                        href="#seo-services"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >SEO Services</a
+                    >
+                    <a
+                        href="#web-development"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Web Development</a
+                    >
+                    <a
+                        href="#social-media-management"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Social Media Management</a
+                    >
+                    <a
+                        href="#ppc-advertising"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >PPC Advertising</a
+                    >
+                    <a
+                        href="#content-creation"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Content Creation</a
+                    >
+                    <a
+                        href="#brand-strategy"
+                        class="block text-charcoal-500 hover:text-primary-500 py-1 text-sm"
+                        >Brand Strategy</a
+                    >
+                </div>
+            </div>
+
             <a
                 href="#work"
                 class="block text-charcoal-600 hover:text-primary-500 py-2 font-medium tracking-tight gsap-animated"
@@ -112,7 +342,7 @@ import Button from "./Button.astro";
                     class="w-full"
                     magnetic={false}
                 >
-                    Get Started
+                    Contact Us
                 </Button>
             </div>
         </div>
@@ -125,6 +355,70 @@ import Button from "./Button.astro";
 
     button?.addEventListener("click", () => {
         menu?.classList.toggle("hidden");
+    });
+
+    // Mobile dropdown functionality
+    const mobileIndoorBillboardsBtn = document.getElementById(
+        "mobile-indoor-billboards-btn",
+    );
+    const mobileIndoorBillboardsSubmenu = document.getElementById(
+        "mobile-indoor-billboards-submenu",
+    );
+    const mobileIndoorBillboardsIcon = document.getElementById(
+        "mobile-indoor-billboards-icon",
+    );
+
+    const mobileSolutionsBtn = document.getElementById("mobile-solutions-btn");
+    const mobileSolutionsSubmenu = document.getElementById(
+        "mobile-solutions-submenu",
+    );
+    const mobileSolutionsIcon = document.getElementById(
+        "mobile-solutions-icon",
+    );
+
+    mobileIndoorBillboardsBtn?.addEventListener("click", () => {
+        mobileIndoorBillboardsSubmenu?.classList.toggle("hidden");
+        mobileIndoorBillboardsIcon?.classList.toggle("rotate-180");
+    });
+
+    mobileSolutionsBtn?.addEventListener("click", () => {
+        mobileSolutionsSubmenu?.classList.toggle("hidden");
+        mobileSolutionsIcon?.classList.toggle("rotate-180");
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        if (!menu?.contains(target) && !button?.contains(target)) {
+            menu?.classList.add("hidden");
+        }
+    });
+
+    // Close dropdowns when clicking outside (desktop)
+    document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        const indoorBillboardsDropdown = document.getElementById(
+            "indoor-billboards-dropdown",
+        );
+        const solutionsDropdown = document.getElementById("solutions-dropdown");
+
+        // Close Indoor Billboards dropdown if clicking outside
+        if (
+            indoorBillboardsDropdown &&
+            !indoorBillboardsDropdown.parentElement?.contains(target)
+        ) {
+            indoorBillboardsDropdown.classList.remove("opacity-100", "visible");
+            indoorBillboardsDropdown.classList.add("opacity-0", "invisible");
+        }
+
+        // Close Solutions dropdown if clicking outside
+        if (
+            solutionsDropdown &&
+            !solutionsDropdown.parentElement?.contains(target)
+        ) {
+            solutionsDropdown.classList.remove("opacity-100", "visible");
+            solutionsDropdown.classList.add("opacity-0", "invisible");
+        }
     });
 
     // Optimize navbar backdrop-blur on scroll

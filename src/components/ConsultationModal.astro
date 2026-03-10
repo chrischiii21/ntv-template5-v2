@@ -1,0 +1,398 @@
+---
+// Modal component for consultation booking
+---
+
+<!-- Modal Overlay -->
+<div
+    id="consultation-modal"
+    class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden opacity-0 transition-all duration-300"
+    role="dialog"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+>
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div
+            class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden transform scale-95 transition-transform duration-300"
+            id="modal-content"
+        >
+            <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
+                <!-- Left Side - Primary Brand Colors -->
+                <div
+                    class="bg-gradient-to-br from-charcoal-800 to-charcoal-900 p-8 lg:p-12 text-white flex flex-col justify-center"
+                >
+                    <!-- Limited Time Offer Badge -->
+                    <div
+                        class="inline-flex items-center px-3 py-1 rounded-full bg-primary-500/20 backdrop-blur-sm text-sm font-medium mb-6 w-fit"
+                    >
+                        LIMITED TIME OFFER
+                    </div>
+
+                    <!-- Main Heading -->
+                    <h2
+                        class="text-3xl lg:text-4xl font-bold mb-6 leading-tight"
+                    >
+                        GET YOUR FREE<br />
+                        MARKETING<br />
+                        CONSULTATION
+                    </h2>
+
+                    <!-- Features List -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-white/90"
+                                >Free 30-minute strategy session</span
+                            >
+                        </div>
+                        <div class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-white/90"
+                                >Custom campaign recommendations</span
+                            >
+                        </div>
+                        <div class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-primary-400 mr-3 flex-shrink-0"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-white/90"
+                                >No commitment or pressure</span
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div
+                        class="flex items-center space-x-6 text-sm text-white/70"
+                    >
+                        <div class="flex items-center">
+                            <svg
+                                class="w-4 h-4 text-primary-400 mr-2"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>20+ Years Experience</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg
+                                class="w-4 h-4 text-primary-400 mr-2"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Denver Experts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Form -->
+                <div class="p-8 lg:p-12 flex flex-col justify-center relative">
+                    <!-- Close Button -->
+                    <button
+                        id="close-modal"
+                        class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full hover:bg-charcoal-100 transition-colors"
+                        aria-label="Close modal"
+                    >
+                        <svg
+                            class="w-5 h-5 text-charcoal-500"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Form Header -->
+                    <div class="mb-8">
+                        <h3
+                            id="modal-title"
+                            class="text-2xl font-bold text-charcoal-900 mb-2"
+                        >
+                            READY TO GROW YOUR BUSINESS?
+                        </h3>
+                        <p class="text-charcoal-600">
+                            Get expert marketing strategies tailored for Denver
+                            businesses. Let's discuss how we can help you
+                            succeed.
+                        </p>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="consultation-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label
+                                    for="firstName"
+                                    class="block text-sm font-medium text-charcoal-700 mb-2"
+                                    >First Name *</label
+                                >
+                                <input
+                                    type="text"
+                                    id="firstName"
+                                    name="firstName"
+                                    required
+                                    class="w-full px-4 py-3 border border-charcoal-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
+                                    placeholder="John"
+                                />
+                            </div>
+                            <div>
+                                <label
+                                    for="lastName"
+                                    class="block text-sm font-medium text-charcoal-700 mb-2"
+                                    >Last Name *</label
+                                >
+                                <input
+                                    type="text"
+                                    id="lastName"
+                                    name="lastName"
+                                    required
+                                    class="w-full px-4 py-3 border border-charcoal-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
+                                    placeholder="Doe"
+                                />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                for="email"
+                                class="block text-sm font-medium text-charcoal-700 mb-2"
+                                >Email Address *</label
+                            >
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                required
+                                class="w-full px-4 py-3 border border-charcoal-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
+                                placeholder="john@company.com"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                for="phone"
+                                class="block text-sm font-medium text-charcoal-700 mb-2"
+                                >Phone Number</label
+                            >
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                class="w-full px-4 py-3 border border-charcoal-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
+                                placeholder="(303) 555-0123"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                for="company"
+                                class="block text-sm font-medium text-charcoal-700 mb-2"
+                                >Company Name</label
+                            >
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                class="w-full px-4 py-3 border border-charcoal-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
+                                placeholder="Your Company"
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                for="message"
+                                class="block text-sm font-medium text-charcoal-700 mb-2"
+                                >Tell us about your goals</label
+                            >
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="3"
+                                class="w-full px-4 py-3 border border-charcoal-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors resize-none"
+                                placeholder="What marketing challenges are you facing?"
+                            ></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button
+                            type="submit"
+                            class="w-full bg-charcoal-800 text-white font-semibold py-4 px-6 rounded-lg hover:bg-charcoal-900 transition-colors focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                        >
+                            SCHEDULE FREE CONSULTATION
+                        </button>
+
+                        <!-- No Thanks Link -->
+                        <div class="text-center">
+                            <button
+                                type="button"
+                                id="no-thanks"
+                                class="text-sm text-charcoal-500 hover:text-charcoal-700 underline transition-colors"
+                            >
+                                No thanks, I'll browse first
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Modal functionality
+    const modal = document.getElementById("consultation-modal");
+    const modalContent = document.getElementById("modal-content");
+    const closeButton = document.getElementById("close-modal");
+    const noThanksButton = document.getElementById("no-thanks");
+    const form = document.getElementById("consultation-form");
+
+    // Function to open modal
+    function openModal() {
+        if (modal && modalContent) {
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+
+            // Trigger animation
+            setTimeout(() => {
+                modal.classList.remove("opacity-0");
+                modalContent.classList.remove("scale-95");
+                modalContent.classList.add("scale-100");
+            }, 10);
+        }
+    }
+
+    // Function to close modal
+    function closeModal() {
+        if (modal && modalContent) {
+            modal.classList.add("opacity-0");
+            modalContent.classList.remove("scale-100");
+            modalContent.classList.add("scale-95");
+
+            setTimeout(() => {
+                modal.classList.add("hidden");
+                document.body.style.overflow = "";
+            }, 300);
+        }
+    }
+
+    // Event listeners
+    closeButton?.addEventListener("click", closeModal);
+    noThanksButton?.addEventListener("click", closeModal);
+
+    // Close on overlay click
+    modal?.addEventListener("click", (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Close on Escape key
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal?.classList.contains("hidden")) {
+            closeModal();
+        }
+    });
+
+    // Form submission
+    form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get form data
+        const formData = new FormData(form as HTMLFormElement);
+        const data = Object.fromEntries(formData);
+
+        // Here you would typically send the data to your backend
+        console.log("Form submitted:", data);
+
+        // Show success message (you can customize this)
+        alert(
+            "Thank you! We'll contact you soon to schedule your free consultation.",
+        );
+
+        // Close modal
+        closeModal();
+
+        // Reset form
+        (form as HTMLFormElement).reset();
+    });
+
+    // Make openModal function globally available
+    (window as any).openConsultationModal = openModal;
+
+    // Auto-trigger modal for FREE SCAN buttons
+    document.addEventListener("DOMContentLoaded", () => {
+        // Find all elements that should trigger the modal
+        const triggers = document.querySelectorAll(
+            '[data-modal="consultation"], .free-scan-btn, #free-scan-btn',
+        );
+
+        triggers.forEach((trigger) => {
+            trigger.addEventListener("click", (e) => {
+                e.preventDefault();
+                openModal();
+            });
+        });
+    });
+
+    // Also handle Astro page loads
+    document.addEventListener("astro:page-load", () => {
+        const triggers = document.querySelectorAll(
+            '[data-modal="consultation"], .free-scan-btn, #free-scan-btn',
+        );
+
+        triggers.forEach((trigger) => {
+            trigger.addEventListener("click", (e) => {
+                e.preventDefault();
+                openModal();
+            });
+        });
+    });
+</script>
