@@ -1,5 +1,44 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
+
+const locations = [
+    {
+        id: 1,
+        name: "Lakewood",
+        address: "123 Main St, Lakewood, CO",
+        lat: 39.7047,
+        lng: -105.0814,
+        type: "Premium Fitness Center",
+        description: "High-end fitness facility with affluent clientele",
+    },
+    {
+        id: 2,
+        name: "Arvada",
+        address: "456 Oak Ave, Arvada, CO",
+        lat: 39.8028,
+        lng: -105.0875,
+        type: "Shopping Center",
+        description: "Busy retail destination with high foot traffic",
+    },
+    {
+        id: 3,
+        name: "Centennial",
+        address: "789 Pine Rd, Centennial, CO",
+        lat: 39.5807,
+        lng: -104.8756,
+        type: "Corporate Hub",
+        description: "Modern office complex and co-working spaces",
+    },
+    {
+        id: 4,
+        name: "Downtown Denver",
+        address: "321 17th St, Denver, CO",
+        lat: 39.7392,
+        lng: -104.9903,
+        type: "Entertainment District",
+        description: "Premium dining and nightlife venues",
+    },
+];
 ---
 
 <section class="py-32 px-6 bg-background">
@@ -37,39 +76,100 @@ import SectionHeader from "./SectionHeader.astro";
         </div>
 
         <div class="grid grid-cols-12 gap-8">
-            <div
-                class="col-span-12 bg-surface/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-charcoal-200/20"
-            >
+            <!-- Map Container -->
+            <div class="col-span-12 lg:col-span-8">
                 <div
-                    class="aspect-[16/9] bg-gradient-to-br from-charcoal-100 to-charcoal-200 rounded-xl flex items-center justify-center map-container"
+                    class="bg-surface/80 backdrop-blur-sm rounded-2xl shadow-xl border border-charcoal-200/20 overflow-hidden"
                 >
-                    <div class="text-center">
-                        <svg
-                            class="w-16 h-16 text-primary-500 mx-auto mb-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
+                    <div
+                        id="interactive-map"
+                        class="w-full h-[500px] bg-gradient-to-br from-charcoal-100 to-charcoal-200 relative"
+                        data-locations={JSON.stringify(locations)}
+                    >
+                        <!-- Loading state -->
+                        <div
+                            id="map-loading"
+                            class="flex items-center justify-center h-full"
                         >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                            ></path>
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                        <h3
-                            class="text-xl font-bold text-charcoal-900 mb-2 tracking-tight"
-                        >
-                            Interactive Map
-                        </h3>
-                        <p class="text-charcoal-600">
-                            Explore our venue locations across Denver
-                        </p>
+                            <div class="text-center">
+                                <div
+                                    class="animate-spin w-8 h-8 border-2 border-primary-500 border-t-transparent rounded-full mx-auto mb-4"
+                                >
+                                </div>
+                                <p class="text-charcoal-600">
+                                    Loading interactive map...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location List -->
+            <div class="col-span-12 lg:col-span-4">
+                <div
+                    class="bg-surface/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 border border-charcoal-200/20"
+                >
+                    <h3
+                        class="text-xl font-bold text-charcoal-900 mb-6 tracking-tight"
+                    >
+                        OUR LOCATIONS
+                    </h3>
+                    <p class="text-sm text-charcoal-600 mb-6">
+                        Browse the venues in our network while exploring the
+                        map.
+                    </p>
+
+                    <div class="space-y-4">
+                        {
+                            locations.map((location) => (
+                                <div
+                                    class="location-item p-4 rounded-xl border border-charcoal-200/20 hover:bg-primary-50/50 gsap-animated cursor-pointer group"
+                                    data-location-id={location.id}
+                                    data-lat={location.lat}
+                                    data-lng={location.lng}
+                                >
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex items-start flex-1 mr-3">
+                                            <div class="flex-shrink-0 w-3 h-3 bg-primary-500 rounded-full mt-2 mr-3 group-hover:bg-primary-600" />
+                                            <div class="flex-1">
+                                                <h4 class="font-bold text-charcoal-900 mb-1 tracking-tight group-hover:text-primary-600">
+                                                    {location.name}
+                                                </h4>
+                                                <p class="text-sm text-charcoal-600 mb-2">
+                                                    {location.type}
+                                                </p>
+                                                <p class="text-xs text-charcoal-500 mb-3">
+                                                    {location.description}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            <a
+                                                href={`/locations/${location.name.toLowerCase().replace(/\s+/g, "-")}`}
+                                                class="inline-flex items-center px-3 py-1 text-xs font-medium text-primary-500 hover:text-white hover:bg-primary-500 border border-primary-500 rounded-lg gsap-animated"
+                                                onclick="event.stopPropagation()"
+                                            >
+                                                View Details
+                                                <svg
+                                                    class="ml-1 w-3 h-3"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <path
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="2"
+                                                        d="M9 5l7 7-7 7"
+                                                    />
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        }
                     </div>
                 </div>
             </div>
@@ -78,22 +178,247 @@ import SectionHeader from "./SectionHeader.astro";
 </section>
 
 <script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    // Ensure script runs after DOM is loaded
+    function initializeMap() {
+        const mapElement = document.getElementById("interactive-map");
+        const loadingElement = document.getElementById("map-loading");
 
-    gsap.registerPlugin(ScrollTrigger);
+        if (!mapElement) return;
 
-    // Optimized map section animation
-    gsap.from(".map-container", {
-        scrollTrigger: {
-            trigger: ".map-container",
-            start: "top 80%",
-        },
-        duration: 0.8,
-        y: 40,
-        opacity: 0,
-        ease: "power3.out",
-        force3D: true,
-        willChange: "transform, opacity",
-    });
+        // Hide loading state
+        if (loadingElement) {
+            loadingElement.style.display = "none";
+        }
+
+        // Create the interactive map
+        mapElement.innerHTML = `
+            <div class="relative w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 overflow-hidden">
+                <!-- Map Background Pattern -->
+                <div class="absolute inset-0 opacity-10">
+                    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#6366f1" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+                    </svg>
+                </div>
+                
+                <!-- Denver Area Representation -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="relative w-4/5 h-4/5">
+                        <!-- Location Markers -->
+                        <div class="location-marker absolute animate-pulse" style="top: 25%; left: 20%;" data-location="lakewood">
+                            <div class="w-6 h-6 bg-primary-500 rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-110 transition-transform"></div>
+                            <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white px-2 py-1 rounded text-xs font-medium shadow-lg opacity-0 hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                                Lakewood
+                            </div>
+                        </div>
+                        
+                        <div class="location-marker absolute animate-pulse" style="top: 15%; left: 35%; animation-delay: 0.5s;" data-location="arvada">
+                            <div class="w-6 h-6 bg-primary-500 rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-110 transition-transform"></div>
+                            <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white px-2 py-1 rounded text-xs font-medium shadow-lg opacity-0 hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                                Arvada
+                            </div>
+                        </div>
+                        
+                        <div class="location-marker absolute animate-pulse" style="top: 70%; left: 65%; animation-delay: 1s;" data-location="centennial">
+                            <div class="w-6 h-6 bg-primary-500 rounded-full border-2 border-white shadow-lg cursor-pointer hover:scale-110 transition-transform"></div>
+                            <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white px-2 py-1 rounded text-xs font-medium shadow-lg opacity-0 hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                                Centennial
+                            </div>
+                        </div>
+                        
+                        <div class="location-marker absolute animate-pulse" style="top: 45%; left: 50%; animation-delay: 1.5s;" data-location="downtown">
+                            <div class="w-8 h-8 bg-primary-600 rounded-full border-3 border-white shadow-xl cursor-pointer hover:scale-110 transition-transform"></div>
+                            <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-white px-3 py-1 rounded text-sm font-bold shadow-lg opacity-0 hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                                Downtown Denver
+                            </div>
+                        </div>
+                        
+                        <!-- Denver Label -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+                            <div class="text-2xl font-bold text-charcoal-400 opacity-20 select-none">DENVER</div>
+                        </div>
+                        
+                        <!-- Connecting Lines -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20">
+                            <line x1="20%" y1="25%" x2="35%" y2="15%" stroke="#6366f1" stroke-width="1" stroke-dasharray="5,5"/>
+                            <line x1="35%" y1="15%" x2="50%" y2="45%" stroke="#6366f1" stroke-width="1" stroke-dasharray="5,5"/>
+                            <line x1="50%" y1="45%" x2="65%" y2="70%" stroke="#6366f1" stroke-width="1" stroke-dasharray="5,5"/>
+                            <line x1="20%" y1="25%" x2="50%" y2="45%" stroke="#6366f1" stroke-width="1" stroke-dasharray="5,5"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Map Controls -->
+                <div class="absolute top-4 right-4 flex flex-col space-y-2">
+                    <button class="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors" title="Zoom In">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                        </svg>
+                    </button>
+                    <button class="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors" title="Zoom Out">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Info Panel -->
+                <div id="info-panel" class="absolute bottom-4 left-4 bg-white rounded-xl shadow-xl p-4 max-w-xs opacity-0 transform translate-y-4 transition-all duration-300 z-20">
+                    <h4 id="info-title" class="font-bold text-gray-900 mb-2"></h4>
+                    <p id="info-type" class="text-sm text-gray-600 mb-1"></p>
+                    <p id="info-description" class="text-xs text-gray-500"></p>
+                </div>
+            </div>
+        `;
+
+        // Location data
+        const locationData = {
+            lakewood: {
+                name: "Lakewood",
+                type: "Premium Fitness Center",
+                description:
+                    "High-end fitness facility with affluent clientele",
+            },
+            arvada: {
+                name: "Arvada",
+                type: "Shopping Center",
+                description: "Busy retail destination with high foot traffic",
+            },
+            centennial: {
+                name: "Centennial",
+                type: "Corporate Hub",
+                description: "Modern office complex and co-working spaces",
+            },
+            downtown: {
+                name: "Downtown Denver",
+                type: "Entertainment District",
+                description: "Premium dining and nightlife venues",
+            },
+        };
+
+        // Add interactivity to map markers
+        const markers = mapElement.querySelectorAll(".location-marker");
+        const infoPanel = mapElement.querySelector("#info-panel");
+        const infoTitle = mapElement.querySelector("#info-title");
+        const infoType = mapElement.querySelector("#info-type");
+        const infoDescription = mapElement.querySelector("#info-description");
+
+        markers.forEach((marker) => {
+            marker.addEventListener("click", () => {
+                const locationKey = marker.dataset.location;
+                const location = locationData[locationKey];
+
+                if (
+                    location &&
+                    infoPanel &&
+                    infoTitle &&
+                    infoType &&
+                    infoDescription
+                ) {
+                    infoTitle.textContent = location.name;
+                    infoType.textContent = location.type;
+                    infoDescription.textContent = location.description;
+
+                    infoPanel.classList.remove("opacity-0", "translate-y-4");
+                    infoPanel.classList.add("opacity-100", "translate-y-0");
+                }
+            });
+        });
+
+        // Add click handlers for location list items
+        document.querySelectorAll(".location-item").forEach((item, index) => {
+            item.addEventListener("click", (e) => {
+                // Don't trigger if clicking the button
+                if (e.target.closest("a")) return;
+
+                const locationId = item.dataset.locationId;
+                const locationKey = Object.keys(locationData)[locationId - 1];
+                const location = locationData[locationKey];
+
+                if (
+                    location &&
+                    infoPanel &&
+                    infoTitle &&
+                    infoType &&
+                    infoDescription
+                ) {
+                    // Show info panel
+                    infoTitle.textContent = location.name;
+                    infoType.textContent = location.type;
+                    infoDescription.textContent = location.description;
+
+                    infoPanel.classList.remove("opacity-0", "translate-y-4");
+                    infoPanel.classList.add("opacity-100", "translate-y-0");
+
+                    // Highlight corresponding marker
+                    markers.forEach((marker) => {
+                        marker
+                            .querySelector("div")
+                            .classList.remove("ring-4", "ring-primary-300");
+                    });
+
+                    const targetMarker = mapElement.querySelector(
+                        `[data-location="${locationKey}"]`,
+                    );
+                    if (targetMarker) {
+                        targetMarker
+                            .querySelector("div")
+                            .classList.add("ring-4", "ring-primary-300");
+                    }
+                }
+
+                // Highlight selected location in list
+                document.querySelectorAll(".location-item").forEach((li) => {
+                    li.classList.remove(
+                        "bg-primary-100/50",
+                        "border-primary-300",
+                    );
+                });
+                item.classList.add("bg-primary-100/50", "border-primary-300");
+            });
+        });
+
+        // Close info panel when clicking outside
+        mapElement.addEventListener("click", (e) => {
+            if (
+                !e.target.closest(".location-marker") &&
+                !e.target.closest("#info-panel")
+            ) {
+                if (infoPanel) {
+                    infoPanel.classList.add("opacity-0", "translate-y-4");
+                    infoPanel.classList.remove("opacity-100", "translate-y-0");
+                }
+
+                // Remove marker highlights
+                markers.forEach((marker) => {
+                    marker
+                        .querySelector("div")
+                        .classList.remove("ring-4", "ring-primary-300");
+                });
+            }
+        });
+
+        // Stop pulse animation after 3 seconds
+        setTimeout(() => {
+            markers.forEach((marker) => {
+                marker.classList.remove("animate-pulse");
+            });
+        }, 3000);
+    }
+
+    // Initialize when DOM is ready
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeMap);
+    } else {
+        initializeMap();
+    }
+
+    // Also initialize on Astro page load for client-side navigation
+    document.addEventListener("astro:page-load", initializeMap);
 </script>
+
+<!-- Remove individual component animations - handled by centralized system -->

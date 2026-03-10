@@ -47,13 +47,13 @@ const faqs = [
         <div class="grid grid-cols-12 gap-6 faq-container">
             {
                 faqs.map((faq, index) => (
-                    <div class="faq-item col-span-12 bg-surface/80 backdrop-blur-sm border border-charcoal-200/20 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 group">
-                        <button class="faq-question w-full text-left px-8 py-8 flex justify-between items-center hover:bg-charcoal-50/50 transition-colors group">
+                    <div class="faq-item col-span-12 bg-surface/80 backdrop-blur-sm border border-charcoal-200/20 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl performance-card gsap-animated group">
+                        <button class="faq-question w-full text-left px-8 py-8 flex justify-between items-center hover:bg-charcoal-50/50 gsap-animated group">
                             <span class="text-lg font-bold text-charcoal-900 pr-4 tracking-tight">
                                 {faq.question}
                             </span>
                             <svg
-                                class="faq-icon w-6 h-6 text-primary-500 transition-transform duration-300 flex-shrink-0"
+                                class="faq-icon w-6 h-6 text-primary-500 gsap-animated flex-shrink-0"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -78,47 +78,31 @@ const faqs = [
     </div>
 </section>
 
+<!-- Remove individual component animations - handled by centralized system -->
 <script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    // FAQ functionality only - animations handled by centralized system
+    document.addEventListener("astro:page-load", () => {
+        document.querySelectorAll(".faq-question").forEach((button) => {
+            button.addEventListener("click", () => {
+                const item = button.closest(".faq-item");
+                const answer = item?.querySelector(".faq-answer");
+                const icon = button.querySelector(".faq-icon");
 
-    gsap.registerPlugin(ScrollTrigger);
+                // Close other open FAQs
+                document.querySelectorAll(".faq-item").forEach((otherItem) => {
+                    if (otherItem !== item) {
+                        const otherAnswer =
+                            otherItem.querySelector(".faq-answer");
+                        const otherIcon = otherItem.querySelector(".faq-icon");
+                        otherAnswer?.classList.add("hidden");
+                        otherIcon?.classList.remove("rotate-180");
+                    }
+                });
 
-    // Optimized FAQ animations
-    gsap.from(".faq-container > *", {
-        scrollTrigger: {
-            trigger: ".faq-container",
-            start: "top 80%",
-        },
-        duration: 0.6,
-        y: 40,
-        opacity: 0,
-        stagger: 0.1,
-        ease: "power3.out",
-        force3D: true,
-        willChange: "transform, opacity",
-    });
-
-    // FAQ functionality
-    document.querySelectorAll(".faq-question").forEach((button) => {
-        button.addEventListener("click", () => {
-            const item = button.closest(".faq-item");
-            const answer = item?.querySelector(".faq-answer");
-            const icon = button.querySelector(".faq-icon");
-
-            // Close other open FAQs
-            document.querySelectorAll(".faq-item").forEach((otherItem) => {
-                if (otherItem !== item) {
-                    const otherAnswer = otherItem.querySelector(".faq-answer");
-                    const otherIcon = otherItem.querySelector(".faq-icon");
-                    otherAnswer?.classList.add("hidden");
-                    otherIcon?.classList.remove("rotate-180");
-                }
+                // Toggle current FAQ
+                answer?.classList.toggle("hidden");
+                icon?.classList.toggle("rotate-180");
             });
-
-            // Toggle current FAQ
-            answer?.classList.toggle("hidden");
-            icon?.classList.toggle("rotate-180");
         });
     });
 </script>

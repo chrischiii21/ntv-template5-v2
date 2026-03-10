@@ -6,7 +6,9 @@
     <div class="max-w-7xl mx-auto">
         <div class="grid grid-cols-12 gap-8 items-center">
             <!-- Left Side - Content -->
-            <div class="venue-content col-span-12 lg:col-span-6">
+            <div
+                class="venue-content col-span-12 lg:col-span-6 performance-section"
+            >
                 <div
                     class="inline-flex items-center px-4 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-charcoal-200/20 shadow-lg mb-8"
                 >
@@ -37,9 +39,9 @@
                 </p>
 
                 <div class="space-y-6">
-                    <div class="flex items-start group">
+                    <div class="flex items-start group venue-card">
                         <div
-                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 transition-colors"
+                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 gsap-animated"
                         >
                             <svg
                                 class="w-4 h-4 text-primary-600"
@@ -67,9 +69,9 @@
                         </div>
                     </div>
 
-                    <div class="flex items-start group">
+                    <div class="flex items-start group venue-card">
                         <div
-                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 transition-colors"
+                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 gsap-animated"
                         >
                             <svg
                                 class="w-4 h-4 text-primary-600"
@@ -97,9 +99,9 @@
                         </div>
                     </div>
 
-                    <div class="flex items-start group">
+                    <div class="flex items-start group venue-card">
                         <div
-                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 transition-colors"
+                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 gsap-animated"
                         >
                             <svg
                                 class="w-4 h-4 text-primary-600"
@@ -127,9 +129,9 @@
                         </div>
                     </div>
 
-                    <div class="flex items-start group">
+                    <div class="flex items-start group venue-card">
                         <div
-                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 transition-colors"
+                            class="flex-shrink-0 w-8 h-8 bg-primary-100 rounded-xl flex items-center justify-center mt-1 group-hover:bg-primary-200 gsap-animated"
                         >
                             <svg
                                 class="w-4 h-4 text-primary-600"
@@ -160,7 +162,9 @@
             </div>
 
             <!-- Right Side - Image -->
-            <div class="venue-image col-span-12 lg:col-span-6">
+            <div
+                class="venue-image col-span-12 lg:col-span-6 performance-image"
+            >
                 <div class="relative">
                     <div
                         class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-charcoal-100 to-charcoal-200"
@@ -204,37 +208,4 @@
     </div>
 </section>
 
-<script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Optimized venue network animations
-    gsap.from(".venue-content", {
-        scrollTrigger: {
-            trigger: ".venue-content",
-            start: "top 80%",
-        },
-        duration: 0.8,
-        y: 40,
-        opacity: 0,
-        ease: "power3.out",
-        force3D: true,
-        willChange: "transform, opacity",
-    });
-
-    gsap.from(".venue-image", {
-        scrollTrigger: {
-            trigger: ".venue-image",
-            start: "top 80%",
-        },
-        duration: 0.8,
-        y: 40,
-        opacity: 0,
-        ease: "power3.out",
-        force3D: true,
-        willChange: "transform, opacity",
-        delay: 0.1,
-    });
-</script>
+<!-- Remove individual component animations - handled by centralized system -->

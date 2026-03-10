@@ -18,7 +18,7 @@ const {
   ...props 
 } = Astro.props;
 
-const baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-2xl tracking-tight';
+const baseClasses = 'inline-flex items-center justify-center font-semibold gsap-animated focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-2xl tracking-tight';
 
 const variants = {
   primary: 'bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500 shadow-lg hover:shadow-xl hover:shadow-primary-500/25',
@@ -45,7 +45,6 @@ const Element = href ? 'a' : 'button';
   class={classes}
   href={href}
   id={id}
-  style="will-change: transform;"
   {...props}
 >
   <slot />
@@ -54,17 +53,21 @@ const Element = href ? 'a' : 'button';
 {magnetic && (
   <script>
     // Optimized magnetic button effect with debouncing
-    document.querySelectorAll('.magnetic-button').forEach(button => {
+    document.querySelectorAll('.magnetic-button').forEach((element) => {
+      const button = element as HTMLElement;
       let isHovering = false;
-      let animationId = null;
+      let animationId: number | null = null;
       
       button.addEventListener('mouseenter', (e) => {
         isHovering = true;
-        const rect = e.target.getBoundingClientRect();
+        const target = e.target as HTMLElement;
+        if (!target) return;
+        
+        const rect = target.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
         
-        const handleMouseMove = (e) => {
+        const handleMouseMove = (e: MouseEvent) => {
           if (!isHovering) return;
           
           if (animationId) {

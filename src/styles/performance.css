@@ -1,0 +1,110 @@
+/* Hardware Acceleration & Performance Utilities */
+
+/* Will-change utilities for animated elements */
+.will-change-transform {
+    will-change: transform;
+}
+
+.will-change-opacity {
+    will-change: opacity;
+}
+
+.will-change-transform-opacity {
+    will-change: transform, opacity;
+}
+
+.will-change-auto {
+    will-change: auto;
+}
+
+/* Hardware acceleration for cards and animated elements */
+.hw-accelerated {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Optimized card base class */
+.performance-card {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    /* Remove any transition classes - GSAP handles all animations */
+}
+
+/* Optimized navbar */
+.performance-navbar {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    /* Disable backdrop-blur on scroll for better performance */
+}
+
+.performance-navbar.scrolling {
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Image optimization */
+.performance-image {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Section containers */
+.performance-section {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* Remove conflicting transitions from GSAP animated elements */
+.gsap-animated {
+    transition: none !important;
+}
+
+.gsap-animated * {
+    transition: none !important;
+}
+
+/* Optimized grid containers */
+.performance-grid {
+    will-change: contents;
+    contain: layout style;
+}
+
+/* Native scrolling optimization - No smooth scrolling interference */
+html {
+    height: auto;
+    scroll-behavior: auto !important;
+}
+
+body {
+    scroll-behavior: auto !important;
+    overflow-x: hidden;
+}
+
+/* Force native scrolling on all elements */
+* {
+    scroll-behavior: auto !important;
+}
+
+/* Remove any Lenis-related classes that might interfere */
+.lenis,
+.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+/* Reduce paint complexity */
+.reduce-paint {
+    contain: layout style paint;
+}
+
+/* GPU layer promotion for heavy elements */
+.gpu-layer {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}

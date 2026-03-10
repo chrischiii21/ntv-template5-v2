@@ -46,10 +46,7 @@ const digitalServices = [
         />
 
         <!-- Center Image -->
-        <div
-            class="mb-16 md:mb-20 featured-image"
-            style="will-change: transform, opacity;"
-        >
+        <div class="mb-16 md:mb-20 featured-image performance-image">
             <div class="relative max-w-5xl mx-auto">
                 <div
                     class="aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-charcoal-100 to-charcoal-200"
@@ -88,8 +85,7 @@ const digitalServices = [
             {
                 digitalServices.map((service, index) => (
                     <div
-                        class={`digital-service-item ${service.colSpan}`}
-                        style="will-change: transform, opacity;"
+                        class={`digital-service-item ${service.colSpan} performance-card`}
                     >
                         <ServiceCard
                             icon={service.icon}
@@ -103,50 +99,4 @@ const digitalServices = [
     </div>
 </section>
 
-<script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Featured image animation
-    gsap.set(".featured-image", {
-        scale: 0.95,
-        opacity: 0,
-        force3D: true,
-    });
-
-    gsap.to(".featured-image", {
-        scrollTrigger: {
-            trigger: ".featured-image",
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-        },
-        scale: 1,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out",
-        force3D: true,
-    });
-
-    // Digital services grid animation
-    gsap.set(".digital-service-item", {
-        y: 40,
-        opacity: 0,
-        force3D: true,
-    });
-
-    gsap.to(".digital-service-item", {
-        scrollTrigger: {
-            trigger: ".digital-services-grid",
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-        },
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "power2.out",
-        force3D: true,
-    });
-</script>
+<!-- Remove individual component animations - handled by centralized system -->

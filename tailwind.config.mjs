@@ -61,6 +61,12 @@ export default {
                     '100%': { opacity: '1', transform: 'translateY(0)' },
                 },
             },
+            willChange: {
+                'transform': 'transform',
+                'opacity': 'opacity',
+                'transform-opacity': 'transform, opacity',
+                'auto': 'auto',
+            },
             spacing: {
                 '18': '4.5rem',
                 '88': '22rem',

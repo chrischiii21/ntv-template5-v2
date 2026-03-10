@@ -1,0 +1,124 @@
+---
+import MainLayout from "./MainLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+    title?: string;
+    description?: string;
+    locationName: string;
+    locationType: string;
+    locationDescription: string;
+}
+
+const { title, description, locationName, locationType, locationDescription } =
+    Astro.props;
+
+const pageTitle =
+    title || `${locationName} - Premium Digital Marketing Location`;
+const pageDescription =
+    description ||
+    `Discover our ${locationType.toLowerCase()} location in ${locationName}. ${locationDescription}`;
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+    <Navbar />
+
+    <!-- Location Hero Section -->
+    <section
+        class="relative min-h-[60vh] flex items-center justify-center px-6 overflow-hidden bg-gradient-to-br from-primary-50 via-background to-charcoal-50"
+    >
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div
+                class="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-primary-400/20 to-primary-600/20 rounded-full blur-3xl animate-float"
+            >
+            </div>
+            <div
+                class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-charcoal-400/20 to-charcoal-600/20 rounded-full blur-3xl animate-float"
+                style="animation-delay: -3s;"
+            >
+            </div>
+        </div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto">
+            <!-- Breadcrumb -->
+            <nav class="mb-8">
+                <ol
+                    class="flex items-center justify-center space-x-2 text-sm text-charcoal-600"
+                >
+                    <li>
+                        <a href="/" class="hover:text-primary-500 gsap-animated"
+                            >Home</a>
+                    </li>
+                    <li><span class="mx-2">/</span></li>
+                    <li>
+                        <a
+                            href="/#locations"
+                            class="hover:text-primary-500 gsap-animated"
+                            >Locations</a>
+                    </li>
+                    <li><span class="mx-2">/</span></li>
+                    <li class="text-primary-500 font-medium">{locationName}</li>
+                </ol>
+            </nav>
+
+            <!-- Location Badge -->
+            <div
+                class="inline-flex items-center px-4 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-charcoal-200/20 shadow-lg mb-8"
+            >
+                <div
+                    class="w-2 h-2 bg-primary-500 rounded-full mr-3 animate-pulse"
+                >
+                </div>
+                <span
+                    class="text-charcoal-600 font-medium text-sm tracking-tight"
+                    >{locationType}</span
+                >
+            </div>
+
+            <!-- Location Title -->
+            <h1
+                class="text-5xl md:text-6xl lg:text-7xl font-bold text-charcoal-900 mb-6 leading-tight tracking-tighter"
+            >
+                {locationName}
+                <span
+                    class="bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent"
+                    >Location</span
+                >
+            </h1>
+
+            <!-- Location Description -->
+            <p
+                class="text-xl md:text-2xl text-charcoal-600 mb-8 leading-relaxed max-w-2xl mx-auto"
+            >
+                {locationDescription}
+            </p>
+
+            <!-- Action Buttons -->
+            <div
+                class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            >
+                <a
+                    href="#details"
+                    class="inline-flex items-center justify-center px-8 py-4 bg-primary-500 text-white font-semibold rounded-2xl hover:bg-primary-600 gsap-animated shadow-lg hover:shadow-xl"
+                >
+                    Explore This Location
+                </a>
+                <a
+                    href="/#contact"
+                    class="inline-flex items-center justify-center px-8 py-4 bg-surface text-charcoal-900 font-semibold rounded-2xl hover:bg-charcoal-50 gsap-animated shadow-lg border border-charcoal-200"
+                >
+                    Get Started Here
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Content -->
+    <main>
+        <slot />
+    </main>
+
+    <Footer />
+</MainLayout>

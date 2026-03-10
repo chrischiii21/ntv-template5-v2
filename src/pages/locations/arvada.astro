@@ -1,0 +1,232 @@
+---
+import LocationLayout from "../../layouts/LocationLayout.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import BentoGrid from "../../components/BentoGrid.astro";
+
+const locationData = {
+    name: "Arvada",
+    type: "Shopping Center",
+    description:
+        "Busy retail destination with high foot traffic and diverse demographics",
+    address: "456 Oak Ave, Arvada, CO 80002",
+    phone: "(303) 555-0456",
+    hours: "Mon-Sat: 10AM-9PM, Sun: 11AM-7PM",
+};
+
+const services = [
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>`,
+        title: "Retail Digital Signage",
+        description:
+            "Strategic placement near high-traffic retail stores and food courts for maximum visibility.",
+        colSpan: "col-span-12 md:col-span-6",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path></svg>`,
+        title: "Family Demographics",
+        description:
+            "Reach families and young professionals with targeted messaging during peak shopping hours.",
+        colSpan: "col-span-12 md:col-span-6",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>`,
+        title: "Peak Traffic Analytics",
+        description:
+            "Optimize your campaigns with detailed insights on shopping patterns and peak visitor times.",
+        colSpan: "col-span-12",
+    },
+];
+---
+
+<LocationLayout
+    locationName={locationData.name}
+    locationType={locationData.type}
+    locationDescription={locationData.description}
+>
+    <!-- Location Details Section -->
+    <section id="details" class="py-24 md:py-32 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-12 gap-8 mb-16">
+                <!-- Location Info -->
+                <div class="col-span-12 lg:col-span-6">
+                    <h2
+                        class="text-4xl md:text-5xl font-bold text-charcoal-900 mb-8 leading-tight tracking-tighter"
+                    >
+                        Premier Shopping
+                        <span
+                            class="bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent"
+                        >
+                            Destination
+                        </span>
+                    </h2>
+
+                    <p class="text-lg text-charcoal-600 mb-8 leading-relaxed">
+                        Our Arvada shopping center location provides exceptional
+                        exposure to diverse family demographics and active
+                        shoppers. With digital displays positioned throughout
+                        this bustling retail hub, your brand will capture
+                        attention during high-intent shopping moments.
+                    </p>
+
+                    <!-- Contact Information -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div
+                                class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center mr-4"
+                            >
+                                <svg
+                                    class="w-5 h-5 text-primary-600"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                                    ></path>
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                                    ></path>
+                                </svg>
+                            </div>
+                            <span class="text-charcoal-700 font-medium"
+                                >{locationData.address}</span
+                            >
+                        </div>
+
+                        <div class="flex items-center">
+                            <div
+                                class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center mr-4"
+                            >
+                                <svg
+                                    class="w-5 h-5 text-primary-600"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                                    ></path>
+                                </svg>
+                            </div>
+                            <span class="text-charcoal-700 font-medium"
+                                >{locationData.phone}</span
+                            >
+                        </div>
+
+                        <div class="flex items-center">
+                            <div
+                                class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center mr-4"
+                            >
+                                <svg
+                                    class="w-5 h-5 text-primary-600"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                                    ></path>
+                                </svg>
+                            </div>
+                            <span class="text-charcoal-700 font-medium"
+                                >{locationData.hours}</span
+                            >
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <a
+                        href="/#contact"
+                        class="inline-flex items-center justify-center px-8 py-4 bg-primary-500 text-white font-semibold rounded-2xl hover:bg-primary-600 gsap-animated shadow-lg hover:shadow-xl"
+                    >
+                        Start Campaign Here
+                        <svg
+                            class="ml-2 w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Location Image -->
+                <div class="col-span-12 lg:col-span-6">
+                    <div
+                        class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-charcoal-100 to-charcoal-200"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                            alt="Busy shopping center interior"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="mb-16">
+                <h3
+                    class="text-3xl font-bold text-charcoal-900 mb-8 text-center tracking-tight"
+                >
+                    Marketing Opportunities
+                </h3>
+
+                <BentoGrid>
+                    {
+                        services.map((service) => (
+                            <div class={`${service.colSpan} performance-card`}>
+                                <ServiceCard
+                                    icon={service.icon}
+                                    title={service.title}
+                                    description={service.description}
+                                />
+                            </div>
+                        ))
+                    }
+                </BentoGrid>
+            </div>
+
+            <!-- Stats Section -->
+            <div
+                class="bg-gradient-to-r from-primary-500 to-primary-700 rounded-2xl p-8 md:p-12 text-white"
+            >
+                <h3 class="text-3xl font-bold mb-8 text-center">
+                    Location Performance
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold mb-2">15K+</div>
+                        <div class="text-primary-100">Weekly Shoppers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold mb-2">65%</div>
+                        <div class="text-primary-100">Family Demographics</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold mb-2">2.5hrs</div>
+                        <div class="text-primary-100">Avg. Shopping Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</LocationLayout>

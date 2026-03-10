@@ -12,6 +12,8 @@ import Footer from "../components/Footer.astro";
 import Button from "../components/Button.astro";
 ---
 
+---
+
 <MainLayout>
 	<Navbar />
 	<Hero />
@@ -41,35 +43,46 @@ import Button from "../components/Button.astro";
 
 	gsap.registerPlugin(ScrollTrigger);
 
-	// Use Lenis from CDN (loaded in MainLayout)
-	// @ts-ignore - Lenis is loaded via CDN
-	const lenis = new Lenis({
-		duration: 1.2,
-		easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-		direction: "vertical",
-		gestureDirection: "vertical",
-		smooth: true,
-		mouseMultiplier: 1,
-		smoothTouch: false,
-		touchMultiplier: 2,
-		infinite: false,
-	});
+	// SCROLL MODE CONFIGURATION
+	// Set to 'native' for standard browser scrolling, 'smooth' for Lenis
+	const SCROLL_MODE = "native"; // Change to 'smooth' to enable Lenis
 
-	// Optimized RAF loop
-	function raf(time: number) {
-		lenis.raf(time);
+	let lenis: any = null;
+
+	if (SCROLL_MODE === "smooth") {
+		// @ts-ignore - Lenis is loaded via CDN
+		lenis = new Lenis({
+			duration: 0.4,
+			easing: (t: number) => t, // Linear for most responsive feel
+			direction: "vertical",
+			gestureDirection: "vertical",
+			smooth: true,
+			mouseMultiplier: 0.3,
+			smoothTouch: false,
+			touchMultiplier: 1.0,
+			infinite: false,
+			syncTouch: true,
+			normalizeWheel: true,
+			wheelMultiplier: 0.6,
+		});
+
+		// Optimized RAF loop for Lenis
+		function raf(time: number) {
+			lenis.raf(time);
+			requestAnimationFrame(raf);
+		}
 		requestAnimationFrame(raf);
+
+		// GSAP ScrollTrigger integration
+		lenis.on("scroll", ScrollTrigger.update);
+		gsap.ticker.add((time: number) => {
+			lenis.raf(time * 1000);
+		});
+	} else {
+		// Native scrolling mode - much more responsive
+		document.documentElement.style.scrollBehavior = "auto";
+		console.log("Using native browser scrolling for optimal performance");
 	}
-	requestAnimationFrame(raf);
-
-	// GSAP ScrollTrigger integration with performance optimization
-	// Sync Lenis with ScrollTrigger
-	lenis.on("scroll", ScrollTrigger.update);
-
-	// Use GSAP ticker for better performance
-	gsap.ticker.add((time: number) => {
-		lenis.raf(time * 1000);
-	});
 
 	// Disable lag smoothing for better performance
 	gsap.ticker.lagSmoothing(0);
@@ -77,5 +90,10 @@ import Button from "../components/Button.astro";
 	// Global performance optimizations
 	ScrollTrigger.config({
 		autoRefreshEvents: "visibilitychange,DOMContentLoaded,load",
+	});
+
+	// Import centralized animation system
+	import("../scripts/animations.js").catch(() => {
+		console.log("Animation system not found, using basic animations");
 	});
 </script>

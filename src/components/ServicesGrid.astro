@@ -43,8 +43,8 @@ const services = [
 <section id="services" class="py-24 md:py-32 px-4 md:px-6">
     <div class="max-w-7xl mx-auto">
         <SectionHeader
-            title="Premium Digital Solutions"
-            description="Cutting-edge marketing strategies designed to elevate your brand and drive measurable growth in the digital landscape."
+            title="Local Advertising Solutions for Denver Businesses"
+            description="As your trusted Denver marketing pros, our billboard network gives you access to high-traffic locations where your ideal customers spend time. From gyms and restaurants to retail stores and office buildings, we help you get noticed in the moments that matter."
             class="mb-16 md:mb-20"
         />
 
@@ -52,8 +52,7 @@ const services = [
             {
                 services.map((service, index) => (
                     <div
-                        class={`services-item ${service.colSpan}`}
-                        style="will-change: transform, opacity;"
+                        class={`services-item ${service.colSpan} performance-card`}
                     >
                         <ServiceCard
                             icon={service.icon}
@@ -69,30 +68,4 @@ const services = [
     </div>
 </section>
 
-<script>
-    import { gsap } from "gsap";
-    import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Optimized reveal animation
-    gsap.set(".services-item", {
-        y: 40,
-        opacity: 0,
-        force3D: true,
-    });
-
-    gsap.to(".services-item", {
-        scrollTrigger: {
-            trigger: ".services-grid",
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-        },
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: "power2.out",
-        force3D: true,
-    });
-</script>
+<!-- Remove individual component animations - handled by centralized system -->
