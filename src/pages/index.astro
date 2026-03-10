@@ -1,11 +1,81 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import ServicesGrid from "../components/ServicesGrid.astro";
+import VenueNetwork from "../components/VenueNetwork.astro";
+import FeaturedDigitalMarketing from "../components/FeaturedDigitalMarketing.astro";
+import FAQ from "../components/FAQ.astro";
+import InteractiveMap from "../components/InteractiveMap.astro";
+import CTASection from "../components/CTASection.astro";
+import Footer from "../components/Footer.astro";
+import Button from "../components/Button.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout>
+	<Navbar />
+	<Hero />
+	<ServicesGrid />
+	<VenueNetwork />
+	<FeaturedDigitalMarketing />
+	<FAQ />
+	<InteractiveMap />
+	<CTASection
+		title="Ready to Transform Your Digital Presence?"
+		description="Partner with us to create exceptional digital experiences that drive growth and elevate your brand in the competitive marketplace."
+		buttonText="Start Your Journey"
+		variant="gradient"
+	/>
+	<Footer />
+
+	<!-- Floating Action Button -->
+	<Button variant="floating" href="#contact" magnetic={false}>
+		Get<br />Quote
+	</Button>
+</MainLayout>
+
+<script>
+	// Import GSAP modules
+	import { gsap } from "gsap";
+	import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+	gsap.registerPlugin(ScrollTrigger);
+
+	// Use Lenis from CDN (loaded in MainLayout)
+	// @ts-ignore - Lenis is loaded via CDN
+	const lenis = new Lenis({
+		duration: 1.2,
+		easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+		direction: "vertical",
+		gestureDirection: "vertical",
+		smooth: true,
+		mouseMultiplier: 1,
+		smoothTouch: false,
+		touchMultiplier: 2,
+		infinite: false,
+	});
+
+	// Optimized RAF loop
+	function raf(time: number) {
+		lenis.raf(time);
+		requestAnimationFrame(raf);
+	}
+	requestAnimationFrame(raf);
+
+	// GSAP ScrollTrigger integration with performance optimization
+	// Sync Lenis with ScrollTrigger
+	lenis.on("scroll", ScrollTrigger.update);
+
+	// Use GSAP ticker for better performance
+	gsap.ticker.add((time: number) => {
+		lenis.raf(time * 1000);
+	});
+
+	// Disable lag smoothing for better performance
+	gsap.ticker.lagSmoothing(0);
+
+	// Global performance optimizations
+	ScrollTrigger.config({
+		autoRefreshEvents: "visibilitychange,DOMContentLoaded,load",
+	});
+</script>

@@ -1,0 +1,99 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+---
+
+<section class="py-32 px-6 bg-background">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <div
+                class="inline-flex items-center px-4 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-charcoal-200/20 shadow-lg mb-8"
+            >
+                <div
+                    class="w-2 h-2 bg-primary-500 rounded-full mr-3 animate-pulse"
+                >
+                </div>
+                <span
+                    class="text-charcoal-600 font-medium text-sm tracking-tight"
+                    >Our Locations</span
+                >
+            </div>
+
+            <h2
+                class="text-5xl md:text-6xl font-bold text-charcoal-900 mb-8 leading-tight tracking-tighter"
+            >
+                We Put Local Brands
+                <span
+                    class="bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent"
+                    >on the Map</span
+                >
+            </h2>
+
+            <p
+                class="text-xl text-charcoal-600 leading-relaxed max-w-3xl mx-auto"
+            >
+                Our network spans across Denver's most popular neighborhoods and
+                venues
+            </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8">
+            <div
+                class="col-span-12 bg-surface/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-charcoal-200/20"
+            >
+                <div
+                    class="aspect-[16/9] bg-gradient-to-br from-charcoal-100 to-charcoal-200 rounded-xl flex items-center justify-center map-container"
+                >
+                    <div class="text-center">
+                        <svg
+                            class="w-16 h-16 text-primary-500 mx-auto mb-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                            ></path>
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <h3
+                            class="text-xl font-bold text-charcoal-900 mb-2 tracking-tight"
+                        >
+                            Interactive Map
+                        </h3>
+                        <p class="text-charcoal-600">
+                            Explore our venue locations across Denver
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Optimized map section animation
+    gsap.from(".map-container", {
+        scrollTrigger: {
+            trigger: ".map-container",
+            start: "top 80%",
+        },
+        duration: 0.8,
+        y: 40,
+        opacity: 0,
+        ease: "power3.out",
+        force3D: true,
+        willChange: "transform, opacity",
+    });
+</script>

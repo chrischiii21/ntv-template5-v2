@@ -1,0 +1,152 @@
+---
+import ServiceCard from "./ServiceCard.astro";
+import SectionHeader from "./SectionHeader.astro";
+import BentoGrid from "./BentoGrid.astro";
+
+const digitalServices = [
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>`,
+        title: "Strategic Consulting",
+        description:
+            "Comprehensive business strategy and digital transformation consulting.",
+        colSpan: "col-span-12 md:col-span-6",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>`,
+        title: "Platform Development",
+        description:
+            "Custom digital platforms built for scale and performance.",
+        colSpan: "col-span-12 md:col-span-6",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>`,
+        title: "Content Strategy",
+        description: "Data-driven content strategies that engage and convert.",
+        colSpan: "col-span-12 md:col-span-4",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>`,
+        title: "Growth Marketing",
+        description:
+            "Performance-driven campaigns optimized for sustainable growth.",
+        colSpan: "col-span-12 md:col-span-8",
+    },
+];
+---
+
+<section
+    class="py-24 md:py-32 px-4 md:px-6 bg-gradient-to-b from-background to-charcoal-50/30"
+>
+    <div class="max-w-7xl mx-auto">
+        <SectionHeader
+            subtitle="Featured Capabilities"
+            title="Digital Excellence"
+            description="Advanced digital marketing solutions engineered to amplify your brand presence and drive measurable business growth across all digital channels."
+            class="mb-16 md:mb-20"
+        />
+
+        <!-- Center Image -->
+        <div
+            class="mb-16 md:mb-20 featured-image"
+            style="will-change: transform, opacity;"
+        >
+            <div class="relative max-w-5xl mx-auto">
+                <div
+                    class="aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-charcoal-100 to-charcoal-200"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+                        alt="Digital marketing analytics dashboard"
+                        class="w-full h-full object-cover"
+                        loading="lazy"
+                    />
+                </div>
+
+                <!-- Glassmorphism Overlay -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 via-charcoal-900/20 to-transparent rounded-2xl flex items-end"
+                >
+                    <div class="p-8 md:p-12 text-white">
+                        <h3
+                            class="text-2xl md:text-3xl font-bold mb-3 md:mb-4 tracking-tight"
+                        >
+                            Data-Driven Excellence
+                        </h3>
+                        <p
+                            class="text-lg md:text-xl text-charcoal-200 leading-relaxed"
+                        >
+                            Strategic marketing solutions backed by
+                            comprehensive analytics and performance intelligence
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Bento Grid -->
+        <BentoGrid class="digital-services-grid">
+            {
+                digitalServices.map((service, index) => (
+                    <div
+                        class={`digital-service-item ${service.colSpan}`}
+                        style="will-change: transform, opacity;"
+                    >
+                        <ServiceCard
+                            icon={service.icon}
+                            title={service.title}
+                            description={service.description}
+                        />
+                    </div>
+                ))
+            }
+        </BentoGrid>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Featured image animation
+    gsap.set(".featured-image", {
+        scale: 0.95,
+        opacity: 0,
+        force3D: true,
+    });
+
+    gsap.to(".featured-image", {
+        scrollTrigger: {
+            trigger: ".featured-image",
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+        },
+        scale: 1,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power2.out",
+        force3D: true,
+    });
+
+    // Digital services grid animation
+    gsap.set(".digital-service-item", {
+        y: 40,
+        opacity: 0,
+        force3D: true,
+    });
+
+    gsap.to(".digital-service-item", {
+        scrollTrigger: {
+            trigger: ".digital-services-grid",
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+        },
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power2.out",
+        force3D: true,
+    });
+</script>

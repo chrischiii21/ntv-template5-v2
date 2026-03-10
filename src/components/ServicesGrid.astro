@@ -1,0 +1,98 @@
+---
+import ServiceCard from "./ServiceCard.astro";
+import BentoGrid from "./BentoGrid.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+const services = [
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>`,
+        title: "Digital Experiences",
+        description:
+            "Immersive digital campaigns that captivate audiences across premium venues and high-traffic locations throughout the city.",
+        href: "#digital-experiences",
+        featured: true,
+        colSpan: "col-span-12 md:col-span-8",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`,
+        title: "Performance Marketing",
+        description:
+            "Data-driven campaigns optimized for maximum ROI and conversion rates.",
+        href: "#performance",
+        colSpan: "col-span-12 md:col-span-4",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>`,
+        title: "Brand Strategy",
+        description:
+            "Comprehensive brand positioning and strategic messaging frameworks.",
+        href: "#strategy",
+        colSpan: "col-span-12 md:col-span-4",
+    },
+    {
+        icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path></svg>`,
+        title: "Analytics & Insights",
+        description:
+            "Advanced analytics and business intelligence for informed decision making.",
+        href: "#analytics",
+        colSpan: "col-span-12 md:col-span-8",
+    },
+];
+---
+
+<section id="services" class="py-24 md:py-32 px-4 md:px-6">
+    <div class="max-w-7xl mx-auto">
+        <SectionHeader
+            title="Premium Digital Solutions"
+            description="Cutting-edge marketing strategies designed to elevate your brand and drive measurable growth in the digital landscape."
+            class="mb-16 md:mb-20"
+        />
+
+        <BentoGrid class="services-grid">
+            {
+                services.map((service, index) => (
+                    <div
+                        class={`services-item ${service.colSpan}`}
+                        style="will-change: transform, opacity;"
+                    >
+                        <ServiceCard
+                            icon={service.icon}
+                            title={service.title}
+                            description={service.description}
+                            href={service.href}
+                            featured={service.featured}
+                        />
+                    </div>
+                ))
+            }
+        </BentoGrid>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Optimized reveal animation
+    gsap.set(".services-item", {
+        y: 40,
+        opacity: 0,
+        force3D: true,
+    });
+
+    gsap.to(".services-item", {
+        scrollTrigger: {
+            trigger: ".services-grid",
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+        },
+        y: 0,
+        opacity: 1,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: "power2.out",
+        force3D: true,
+    });
+</script>

@@ -1,0 +1,116 @@
+---
+import Button from "./Button.astro";
+---
+
+<section
+    class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden"
+>
+    <!-- Mesh Gradient Background -->
+    <div
+        class="absolute inset-0 bg-gradient-to-br from-primary-50 via-background to-charcoal-50"
+    >
+    </div>
+
+    <!-- Abstract 3D Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div
+            class="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-primary-400/20 to-primary-600/20 rounded-full blur-3xl animate-float"
+        >
+        </div>
+        <div
+            class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-charcoal-400/20 to-charcoal-600/20 rounded-full blur-3xl animate-float"
+            style="animation-delay: -3s;"
+        >
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-primary-300/10 to-primary-500/10 rounded-full blur-2xl animate-float"
+            style="animation-delay: -1.5s;"
+        >
+        </div>
+    </div>
+
+    <div class="relative z-10 text-center max-w-5xl mx-auto hero-content">
+        <!-- Badge -->
+        <div
+            class="inline-flex items-center px-4 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-charcoal-200/20 shadow-lg mb-8"
+        >
+            <div class="w-2 h-2 bg-primary-500 rounded-full mr-3 animate-pulse">
+            </div>
+            <span class="text-charcoal-600 font-medium text-sm tracking-tight"
+                >Digital-First Marketing Solutions</span
+            >
+        </div>
+
+        <!-- Main Headline -->
+        <h1
+            class="text-6xl md:text-7xl lg:text-8xl font-bold text-charcoal-900 mb-8 leading-tight tracking-tighter"
+        >
+            Transform Your
+            <span
+                class="bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent"
+                >Digital</span
+            >
+            Presence
+        </h1>
+
+        <!-- Subheadline -->
+        <p
+            class="text-xl md:text-2xl text-charcoal-600 mb-12 leading-relaxed max-w-3xl mx-auto"
+        >
+            Premium marketing strategies that drive growth through cutting-edge
+            digital experiences and data-driven insights.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div
+            class="flex flex-col sm:flex-row gap-6 justify-center items-center"
+        >
+            <Button variant="primary" size="lg" href="#services">
+                Start Your Journey
+            </Button>
+            <Button variant="secondary" size="lg" href="#work">
+                View Our Work
+            </Button>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-8 mt-20 max-w-2xl mx-auto">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-charcoal-900 mb-2">
+                    500+
+                </div>
+                <div class="text-charcoal-600 text-sm tracking-tight">
+                    Projects Delivered
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-charcoal-900 mb-2">98%</div>
+                <div class="text-charcoal-600 text-sm tracking-tight">
+                    Client Satisfaction
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="text-3xl font-bold text-charcoal-900 mb-2">
+                    2.5x
+                </div>
+                <div class="text-charcoal-600 text-sm tracking-tight">
+                    Average ROI
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+
+    // Hero animations
+    gsap.from(".hero-content > *", {
+        duration: 1.2,
+        y: 60,
+        opacity: 0,
+        stagger: 0.2,
+        ease: "power3.out",
+        delay: 0.5,
+    });
+</script>

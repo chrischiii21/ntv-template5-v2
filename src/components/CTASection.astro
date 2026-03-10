@@ -1,0 +1,74 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+    buttonText?: string;
+    buttonHref?: string;
+    variant?: "default" | "gradient";
+    class?: string;
+}
+
+const {
+    title,
+    description,
+    buttonText = "Get Started",
+    buttonHref = "#contact",
+    variant = "default",
+    class: className = "",
+} = Astro.props;
+
+const bgClass =
+    variant === "gradient"
+        ? "bg-gradient-to-br from-primary-600 to-primary-700"
+        : "bg-primary-600";
+---
+
+<section class={`py-32 px-6 ${bgClass} ${className}`}>
+    <div class="max-w-4xl mx-auto text-center cta-content">
+        <h2
+            class="text-5xl md:text-6xl font-bold text-white mb-8 leading-tight tracking-tighter"
+        >
+            {title}
+        </h2>
+
+        {
+            description && (
+                <p class="text-xl text-primary-100 mb-12 leading-relaxed max-w-3xl mx-auto">
+                    {description}
+                </p>
+            )
+        }
+
+        <Button
+            variant="secondary"
+            href={buttonHref}
+            size="lg"
+            magnetic={false}
+        >
+            {buttonText}
+        </Button>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Optimized CTA section animation
+    gsap.from(".cta-content", {
+        scrollTrigger: {
+            trigger: ".cta-content",
+            start: "top 80%",
+        },
+        duration: 0.8,
+        y: 40,
+        opacity: 0,
+        ease: "power3.out",
+        force3D: true,
+        willChange: "transform, opacity",
+    });
+</script>

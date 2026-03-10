@@ -1,0 +1,95 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'floating';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  class?: string;
+  id?: string;
+  magnetic?: boolean;
+}
+
+const { 
+  variant = 'primary', 
+  size = 'md', 
+  href, 
+  class: className = '',
+  id,
+  magnetic = true,
+  ...props 
+} = Astro.props;
+
+const baseClasses = 'inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-2xl tracking-tight';
+
+const variants = {
+  primary: 'bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500 shadow-lg hover:shadow-xl hover:shadow-primary-500/25',
+  secondary: 'bg-surface text-charcoal-900 hover:bg-charcoal-50 focus:ring-charcoal-500 shadow-lg hover:shadow-xl border border-charcoal-200',
+  outline: 'border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white focus:ring-primary-500 backdrop-blur-sm',
+  ghost: 'text-primary-500 hover:bg-primary-50 focus:ring-primary-500',
+  floating: 'fixed bottom-8 right-8 z-50 bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500 shadow-2xl hover:shadow-3xl rounded-full animate-float'
+};
+
+const sizes = {
+  sm: 'px-6 py-3 text-sm',
+  md: 'px-8 py-4 text-base',
+  lg: 'px-10 py-5 text-lg'
+};
+
+const floatingSize = 'w-16 h-16 text-xs';
+
+const classes = `${baseClasses} ${variants[variant]} ${variant === 'floating' ? floatingSize : sizes[size]} ${magnetic ? 'magnetic-button' : ''} ${className}`;
+
+const Element = href ? 'a' : 'button';
+---
+
+<Element 
+  class={classes}
+  href={href}
+  id={id}
+  style="will-change: transform;"
+  {...props}
+>
+  <slot />
+</Element>
+
+{magnetic && (
+  <script>
+    // Optimized magnetic button effect with debouncing
+    document.querySelectorAll('.magnetic-button').forEach(button => {
+      let isHovering = false;
+      let animationId = null;
+      
+      button.addEventListener('mouseenter', (e) => {
+        isHovering = true;
+        const rect = e.target.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        const handleMouseMove = (e) => {
+          if (!isHovering) return;
+          
+          if (animationId) {
+            cancelAnimationFrame(animationId);
+          }
+          
+          animationId = requestAnimationFrame(() => {
+            const deltaX = (e.clientX - centerX) * 0.15;
+            const deltaY = (e.clientY - centerY) * 0.15;
+            
+            button.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(1.02)`;
+          });
+        };
+        
+        document.addEventListener('mousemove', handleMouseMove);
+        
+        button.addEventListener('mouseleave', () => {
+          isHovering = false;
+          if (animationId) {
+            cancelAnimationFrame(animationId);
+          }
+          button.style.transform = 'translate(0, 0) scale(1)';
+          document.removeEventListener('mousemove', handleMouseMove);
+        }, { once: true });
+      });
+    });
+  </script>
+)}

@@ -1,0 +1,46 @@
+---
+interface Props {
+    title: string;
+    subtitle?: string;
+    description?: string;
+    centered?: boolean;
+    class?: string;
+}
+
+const {
+    title,
+    subtitle,
+    description,
+    centered = true,
+    class: className = "",
+} = Astro.props;
+---
+
+<div class={`${centered ? "text-center" : ""} ${className}`}>
+    {
+        subtitle && (
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-charcoal-200/20 shadow-lg mb-8">
+                <div class="w-2 h-2 bg-primary-500 rounded-full mr-3 animate-pulse" />
+                <span class="text-charcoal-600 font-medium text-sm tracking-tight">
+                    {subtitle}
+                </span>
+            </div>
+        )
+    }
+
+    <h2
+        class="text-5xl md:text-6xl lg:text-7xl font-bold text-charcoal-900 mb-8 leading-tight tracking-tighter"
+    >
+        {title}
+    </h2>
+
+    {
+        description && (
+            <p
+                class={`text-xl text-charcoal-600 leading-relaxed ${centered ? "max-w-4xl mx-auto" : "max-w-3xl"}`}
+            >
+                {description}
+            </p>
+        )
+    }
+</div>
